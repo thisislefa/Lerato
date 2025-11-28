@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lerato Tsotetsi | Retail Professional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            /* Colors */
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f9fafb;
+            --color-bg-dark: #051915;
+            --color-accent: #0f4c3a;
+            --color-accent-hover: #16654f;
+            --color-text-main: #111827;
+            --color-text-muted: #4b5563;
+            --color-text-light: #6d737c;
+            --color-border: #e5e7eb;
+            
+            /* Typography - Fluid Scaling */
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Newsreader', serif;
+            
+            /* Clamped Font Sizes for Seamless Scaling */
+            --fs-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+            --fs-h1: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+            --fs-h2: clamp(1.75rem, 3vw + 0.5rem, 3rem);
+            --fs-h3: clamp(1.25rem, 2vw + 0.5rem, 1.5rem);
+            --fs-body: clamp(0.95rem, 1vw + 0.5rem, 1.125rem);
+            
+            /* Spacing */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: clamp(3rem, 6vw, 5rem); /* Fluid spacing */
+            --spacing-xl: clamp(4rem, 10vw, 8rem);
+            
+            /* Border Radius */
+            --radius-md: 12px;
+            --radius-pill: 9999px;
+            
+            /* Container */
+            --container-width: 1280px;
+            --header-height: 70px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-main);
+            background-color: var(--color-bg-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            font-size: var(--fs-body);
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.2s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; height: auto; object-fit: cover; }
+
+        /* --- Utility Classes --- */
+        .container { 
+            max-width: var(--container-width); 
+            margin: 0 auto; 
+            padding: 0 clamp(1.25rem, 5vw, 2rem); /* Fluid side padding */
+        }
+        
+        .text-serif-italic { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+        
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 0.875rem 1.75rem; border-radius: var(--radius-pill);
+            font-weight: 500; font-size: 1rem; cursor: pointer;
+            transition: all 0.3s ease; gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent); color: white;
+            border: 1px solid var(--color-accent);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-hover); transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 76, 58, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent; border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--color-text-main); background-color: var(--color-bg-secondary);
+        }
+
+        .section-padding { padding: var(--spacing-xl) 0; }
+        
+        .badge {
+            display: inline-block; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: var(--spacing-sm);
+            background: #f0fdf4; padding: 6px 14px; border-radius: 20px; color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        /* --- Header --- */
+        .header-container {
+            position: sticky; top: 0; z-index: 1000;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex; align-items: center;
+        }
+
+        .site-header { width: 100%; }
+
+        .nav-wrapper { 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+
+        .brand-logo {
+            font-family: var(--font-serif); font-weight: 700;
+            font-size: 1.5rem; letter-spacing: -0.02em; color: var(--color-accent);
+            z-index: 1001; /* Keep logo above mobile menu */
+        }
+
+        .nav-links {
+            display: flex; gap: 2.5rem; font-size: 0.95rem;
+            font-weight: 500; color: var(--color-text-muted); align-items: center;
+        }
+        
+        .nav-links a:not(.btn):hover { color: var(--color-accent); }
+
+        .mobile-menu-toggle {
+            display: none; background: none; border: none;
+            cursor: pointer; padding: 0.5rem; color: var(--color-text-main);
+            z-index: 1001;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section { 
+            padding-top: var(--spacing-lg); 
+            padding-bottom: var(--spacing-lg); 
+            min-height: calc(100vh - var(--header-height));
+            display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .hero-content { 
+            text-align: center; max-width: 900px; 
+            margin: 0 auto clamp(2rem, 5vw, 4rem); 
+        }
+
+        .hero-title {
+            font-size: var(--fs-display); line-height: 1.1;
+            font-weight: 600; letter-spacing: -0.03em; margin-bottom: 1.5rem;
+            color: var(--color-text-main);
+        }
+        
+        .hero-title span { font-family: var(--font-serif); font-style: italic; color: var(--color-accent); }
+
+        .hero-subtitle {
+            font-size: var(--fs-body); color: var(--color-text-muted);
+            max-width: 65ch; margin: 0 auto 2rem;
+        }
+
+        .hero-cta-group {
+            margin-bottom: 3rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+        }
+
+        /* Hero Bento Grid */
+        .hero-grid {
+            display: grid; 
+            /* Desktop Default: 3 columns */
+            grid-template-columns: 1fr 1.25fr 1fr;
+            grid-template-rows: 500px;
+            gap: 1.5rem;
+        }
+
+        .hero-card {
+            border-radius: var(--radius-md); overflow: hidden;
+            position: relative; height: 100%; transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover { transform: translateY(-5px); }
+
+        .hero-card.dark-card {
+            background-color: var(--color-bg-dark); color: white;
+            padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .hero-card.stat-card {
+            background-color: #f0fdf4; color: var(--color-accent);
+            padding: 2rem; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; border: 1px solid #dcfce7;
+        }
+
+        .hero-card.image-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Skills Section --- */
+        .section-header-center { text-align: center; margin-bottom: var(--spacing-lg); }
+
+        .skills-grid {
+            display: grid; 
+            /* Auto-fit makes this responsive without media queries */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .skill-col {
+            background-color: var(--color-bg-secondary); padding: 2rem;
+            border-radius: var(--radius-md); border: 1px solid transparent;
+            transition: all 0.3s ease; height: 100%;
+        }
+
+        .skill-col:hover { 
+            border-color: var(--color-accent); background: white; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+
+        .skill-col h3 {
+            font-size: var(--fs-h3); font-weight: 600; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.75rem;
+        }
+
+        .skill-list li {
+            margin-bottom: 0.75rem; display: flex; align-items: start; gap: 0.5rem;
+            color: var(--color-text-muted); font-size: 0.95rem;
+        }
+        
+        .skill-list li::before { content: "•"; color: var(--color-accent); font-weight: 800; }
+
+        /* --- Journey / About --- */
+        .journey-wrapper {
+            display: grid; grid-template-columns: 1fr 1fr;
+            background-color: var(--color-bg-secondary); border-radius: 24px; overflow: hidden;
+        }
+
+        .journey-content { 
+            padding: clamp(2rem, 5vw, 4rem); 
+            display: flex; flex-direction: column; justify-content: center; 
+        }
+
+        .journey-image { position: relative; min-height: 400px; }
+        .journey-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+
+        .timeline-item {
+            border-left: 2px solid var(--color-border); padding-left: 1.5rem;
+            margin-bottom: 2rem; position: relative;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-item::before {
+            content: ''; position: absolute; left: -6px; top: 0;
+            width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent);
+            box-shadow: 0 0 0 4px var(--color-bg-secondary);
+        }
+
+        .timeline-date { font-size: 0.85rem; color: var(--color-text-light); text-transform: uppercase; font-weight: 600; margin-bottom: 0.25rem; display: block; }
+        .timeline-role { font-weight: 600; font-size: 1.1rem; color: var(--color-text-main); }
+        .timeline-desc { font-size: 0.95rem; color: var(--color-text-muted); margin-top: 0.5rem; }
+
+        /* --- Community Impact --- */
+        .impact-container-grid {
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;
+        }
+
+        .impact-grid { 
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; 
+        }
+
+        .impact-card {
+            background: white; border: 1px solid var(--color-border);
+            padding: 2rem; border-radius: var(--radius-md); height: 100%;
+        }
+        
+        .impact-card h4 { font-size: 1.25rem; margin-bottom: 0.5rem; font-family: var(--font-serif); font-style: italic;}
+
+        /* --- Footer --- */
+        .site-footer {
+            background-color: var(--color-bg-dark); color: white;
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+
+        .footer-cta {
+            text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: var(--spacing-lg); margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-cta h2 { font-size: var(--fs-h1); margin-bottom: 1.5rem; }
+        .footer-cta h2 em { font-family: var(--font-serif); color: #4ade80; }
+
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.9rem; color: rgba(255,255,255,0.6); flex-wrap: wrap; gap: 1rem;
+        }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES
+           ========================================= */
+
+        /* Tablet / Medium Screens (1024px and below) */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                /* Switch to 2x2 grid for tablet */
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto 300px;
+                height: auto;
+            }
+            /* Make the text card span full width on top */
+            .hero-card.dark-card { grid-column: 1 / -1; }
+            .hero-card.image-card { height: 350px; }
+            .hero-card.stat-card { height: 350px; }
+
+            .journey-wrapper { grid-template-columns: 1fr; }
+            .journey-image { height: 350px; order: -1; } /* Image on top */
+            
+            .impact-container-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        /* Mobile Devices (768px and below) */
+        @media (max-width: 768px) {
+            :root { --header-height: 60px; }
+
+            /* Navigation */
+            .mobile-menu-toggle { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+                gap: 2rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+                border-top: 1px solid var(--color-border);
+            }
+            
+            .nav-links.active { transform: translateX(0); }
+            
+            .nav-links a { font-size: 1.5rem; }
+            .nav-links .btn { width: 100%; font-size: 1.2rem; padding: 1rem; }
+
+            /* Hero */
+            .hero-grid {
+                /* Stack everything on mobile */
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                gap: 1rem;
+            }
+            
+            .hero-card.dark-card, 
+            .hero-card.stat-card, 
+            .hero-card.image-card {
+                height: auto; min-height: 300px;
+            }
+            
+            .hero-cta-group { flex-direction: column; width: 100%; }
+            .hero-cta-group .btn { width: 100%; }
+
+            /* Skills */
+            .skills-grid { grid-template-columns: 1fr; } /* Force 1 column on strict mobile */
+
+            /* Impact */
+            .impact-grid { grid-template-columns: 1fr; } /* Force 1 column on strict mobile */
+            
+            /* Footer */
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-cta > div { flex-direction: column; }
+            .footer-cta .btn { width: 100%; }
+        }
+
+        /* Small Phones (480px and below) */
+        @media (max-width: 480px) {
+            .hero-card.stat-card h3 { font-size: 3rem; }
+            .badge { font-size: 0.7rem; }
+            
+            /* Tighten padding on small screens */
+            .hero-card.dark-card { padding: 1.5rem; }
+            .skill-col { padding: 1.5rem; }
+            .impact-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <header class="site-header container">
+            <div class="nav-wrapper">
+                <a href="#" class="brand-logo">Lerato Tsotetsi.</a>
+                
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+                    <i data-lucide="menu" width="24"></i>
+                </button>
+                
+                <nav class="nav-links" id="navLinks">
+                    <a href="#about">About</a>
+                    <a href="#skills">Capabilities</a>
+                    <a href="#impact">Impact</a>
+                    <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.9rem;">Get in Touch</a>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="badge">Retail Professional & Team Leader</span>
+                    <h1 class="hero-title">
+                        More than just a transaction.<br>
+                        I deliver <span class="text-serif-italic">exceptional experiences.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Highly efficient Cashier and Front-End Assistant at Spar Superstore, dedicated to operational accuracy, inventory management, and customer retention.
+                    </p>
+                    
+                    <div class="hero-cta-group">
+                        <a href="#contact" class="btn btn-primary">
+                            Hire Me <i data-lucide="arrow-right" width="18"></i>
+                        </a>
+                        <a href="#skills" class="btn btn-outline">
+                            View Skills
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-grid">
+                    <div class="hero-card dark-card">
+                        <i data-lucide="quote" size="40" style="opacity: 0.5; margin-bottom: 2rem;"></i>
+                        <p class="hero-card-text" style="font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 500; line-height: 1.4;">
+                            "Efficiency isn't just about speed. It's about accuracy and making every customer leave with a smile."
+                        </p>
+                        <div style="margin-top: auto; padding-top: 2rem; display: flex; align-items: center; gap: 1rem;">
+                            <div>
+                                <h4 style="font-size: 0.95rem;">Lerato Tsotetsi</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.7;">Spar Superstore</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card image-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=688&auto=format&fit=crop" alt="Lerato Tsotetsi Portrait">
+                    </div>
+
+                    <div class="hero-card stat-card">
+                        <h3 style="font-size: clamp(3rem, 5vw, 4rem); font-weight: 700; line-height: 1; margin-bottom: 0.5rem;">3+</h3>
+                        <p style="color: var(--color-text-muted); font-weight: 600;">Years of Excellence</p>
+                        
+                        <div style="width: 50px; height: 1px; background: #dcfce7; margin: 1.5rem 0;"></div>
+                        
+                        <h3 style="font-size: clamp(3rem, 5vw, 4rem); font-weight: 700; line-height: 1; margin-bottom: 0.5rem;">99%</h3>
+                        <p style="color: var(--color-text-muted); font-weight: 600;">Till Accuracy Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding container">
+            <div class="journey-wrapper">
+                <div class="journey-content">
+                    <span class="badge">My Journey</span>
+                    <h2 style="font-size: var(--fs-h2); font-weight: 600; margin-bottom: 2rem; line-height: 1.2;">
+                        Growing through <em class="text-serif-italic">service & dedication.</em>
+                    </h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="timeline-date">2023 - Present</span>
+                            <div class="timeline-role">Senior Cashier & Mentor</div>
+                            <p class="timeline-desc">Currently overseeing the express lanes, handling cash-ups, and mentoring new recruits on Spar's POS systems and customer service protocols.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-date">2021 - 2023</span>
+                            <div class="timeline-role">Cashier</div>
+                            <p class="timeline-desc">Maintained high-volume transaction speed with 99% till balancing accuracy. Recognized for "Employee of the Month" twice.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-date">2020 - 2021</span>
+                            <div class="timeline-role">Floor Assistant / Packer</div>
+                            <p class="timeline-desc">Ensured shelves were stocked and assisted customers with finding products, learning the inventory layout inside out.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="journey-image">
+                    <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?q=80&w=2070&auto=format&fit=crop" alt="Retail Environment">
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section-padding container">
+            <div class="section-header-center">
+                <span class="badge">Core Competencies</span>
+                <h2 style="font-size: var(--fs-h2); font-weight: 500;">Professional <em class="text-serif-italic">Skillset</em></h2>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-col">
+                    <h3><i data-lucide="monitor-check" color="var(--color-accent)"></i> Point of Sale</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Expert proficiency in modern POS systems, ensuring rapid checkout times without compromising accuracy.</p>
+                    <ul class="skill-list">
+                        <li>High-speed scanning</li>
+                        <li>Cash handling & reconciliation</li>
+                        <li>Discount & loyalty program logic</li>
+                        <li>System troubleshooting</li>
+                    </ul>
+                </div>
+
+                <div class="skill-col">
+                    <h3><i data-lucide="heart-handshake" color="var(--color-accent)"></i> Customer Experience</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Turning difficult situations into positive outcomes through empathy, patience, and professional communication.</p>
+                    <ul class="skill-list">
+                        <li>Conflict resolution</li>
+                        <li>Queue management</li>
+                        <li>Product recommendations</li>
+                        <li>Assisting elderly/disabled clients</li>
+                    </ul>
+                </div>
+
+                <div class="skill-col">
+                    <h3><i data-lucide="package-check" color="var(--color-accent)"></i> Operations</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Going beyond the till to ensure the store floor functions smoothly and inventory is tracked.</p>
+                    <ul class="skill-list">
+                        <li>Stock level monitoring</li>
+                        <li>Merchandising displays</li>
+                        <li>Loss prevention awareness</li>
+                        <li>Hygiene & safety compliance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="section-padding" style="background-color: var(--color-bg-secondary);">
+            <div class="container">
+                <div class="impact-container-grid">
+                    <div>
+                        <span class="badge">Beyond the Till</span>
+                        <h2 style="font-size: var(--fs-h2); line-height: 1.1; margin-bottom: 1.5rem;">
+                            Making a difference in the <em class="text-serif-italic">Local Community.</em>
+                        </h2>
+                        <p class="text-muted" style="margin-bottom: 2rem; color: var(--color-text-muted);">
+                            I believe a store is the heart of a neighborhood. My role at Spar extends to community initiatives that support families and local sustainability.
+                        </p>
+                        <a href="#contact" class="btn btn-primary">Discuss Opportunities</a>
+                    </div>
+
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <i data-lucide="users" style="color: var(--color-accent); margin-bottom: 1rem;"></i>
+                            <h4>New Hire Mentorship</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-muted);">Developed a "buddy system" checklist to help new cashiers settle in during their first week.</p>
+                        </div>
+                        <div class="impact-card">
+                            <i data-lucide="leaf" style="color: var(--color-accent); margin-bottom: 1rem;"></i>
+                            <h4>Sustainability Drive</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-muted);">Active champion for the "Plastic-Free" initiative, encouraging shoppers to use reusable bags.</p>
+                        </div>
+                        <div class="impact-card">
+                            <i data-lucide="shopping-bag" style="color: var(--color-accent); margin-bottom: 1rem;"></i>
+                            <h4>Food Drives</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-muted);">Coordinating monthly collection baskets for local shelters in collaboration with store management.</p>
+                        </div>
+                        <div class="impact-card">
+                            <i data-lucide="smile" style="color: var(--color-accent); margin-bottom: 1rem;"></i>
+                            <h4>Pensioner Days</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-muted);">Providing dedicated, extra-care assistance on Tuesdays to ensure our senior citizens feel valued.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="site-footer">
+            <div class="container">
+                <div class="footer-cta">
+                    <h2>Ready to add value to your <em class="text-serif-italic">Team?</em></h2>
+                    <p style="opacity: 0.7; max-width: 600px; margin: 0 auto 2rem;">
+                        I am currently open to senior cashier, front-end supervisor, or administrative roles within the retail sector.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <a href="mailto:lerato.t@example.com" class="btn btn-primary" style="background: white; color: var(--color-bg-dark); border: none;">
+                            <i data-lucide="mail"></i> Email Me
+                        </a>
+                        <a href="#" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.3);">
+                            <i data-lucide="linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="brand-logo" style="color: white; font-size: 1.5rem;">Lerato T.</div>
+                    <div>
+                        <p>&copy; 2025 Lerato Tsotetsi. Retail Professional.</p>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;">
+                        <a href="#">Resume</a>
+                        <a href="#">References</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            const isActive = navLinks.classList.toggle('active');
+            
+            // Change icon based on menu state
+            const icon = mobileMenuToggle.querySelector('i');
+            if (isActive) {
+                icon.setAttribute('data-lucide', 'x');
+                // FIX: Disable body scrolling when menu is open
+                document.body.style.overflow = 'hidden';
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+                // FIX: Re-enable body scrolling when menu is closed
+                document.body.style.overflow = 'auto';
+            }
+            lucide.createIcons();
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                icon.setAttribute('data-lucide', 'menu');
+                // FIX: Re-enable body scrolling when link is clicked
+                document.body.style.overflow = 'auto'; 
+                lucide.createIcons();
+            });
+        });
+    </script>
