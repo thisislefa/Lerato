@@ -239,7 +239,7 @@
             color: var(--color-text-muted); font-size: 0.95rem;
         }
         
-        .skill-list li::before { content: "•"; color: var(--color-accent); font-weight: 800; }
+        .skill-list li::before { content: "✓"; color: var(--color-accent); font-weight: 800; }
 
         /* --- Journey / About --- */
         .journey-wrapper {
@@ -332,32 +332,60 @@
 
         /* Mobile Devices (768px and below) */
         @media (max-width: 768px) {
-            :root { --header-height: 60px; }
+            :root { 
+                --header-height: 60px; /* Make header slightly shorter */
+            }
 
-            /* Navigation */
-            .mobile-menu-toggle { display: block; }
+            /* --- Navigation (Mobile-Specific Overrides) --- */
+            .mobile-menu-toggle { 
+                display: block; 
+                /* Use a slightly different icon for a modern look */
+                color: var(--color-accent); 
+                margin-right: -0.5rem; /* Pull toggle slightly to the right edge */
+            }
             
+            .nav-wrapper {
+                height: var(--header-height); /* Ensure wrapper uses header height */
+            }
+
             .nav-links {
                 position: fixed;
                 top: var(--header-height);
                 left: 0;
                 width: 100%;
                 height: calc(100vh - var(--header-height));
-                background: white;
+                background: var(--color-bg-primary); /* Use primary BG color */
                 flex-direction: column;
-                justify-content: center;
-                padding: 2rem;
-                gap: 2rem;
-                transform: translateX(100%);
-                transition: transform 0.3s ease-in-out;
+                justify-content: flex-start; /* Align menu items to the top */
+                padding: 4rem 2rem; /* Add more top padding for visual break */
+                gap: 1.5rem;
+                transform: translateY(-100%); /* Slide from the top */
+                transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother animation */
                 z-index: 999;
                 border-top: 1px solid var(--color-border);
+                overflow-y: auto; /* Allow scrolling within the menu if content overflows */
             }
             
-            .nav-links.active { transform: translateX(0); }
+            .nav-links.active { transform: translateY(0); }
             
-            .nav-links a { font-size: 1.5rem; }
-            .nav-links .btn { width: 100%; font-size: 1.2rem; padding: 1rem; }
+            .nav-links a { 
+                font-size: 1.25rem; /* Slightly smaller font size for clarity */
+                font-weight: 600; 
+                color: var(--color-text-main); 
+                padding: 0.5rem 0; /* Add padding for clickable area */
+                border-bottom: 1px solid var(--color-bg-secondary);
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links a:last-child { border-bottom: none; } /* Remove border from the last item */
+
+            .nav-links .btn { 
+                width: 80%; 
+                max-width: 300px;
+                margin: 1.5rem auto 0; /* Center and space the button */
+                font-size: 1rem; 
+                padding: 0.75rem 1.25rem; 
+            }
 
             /* Hero */
             .hero-grid {
@@ -408,7 +436,7 @@
                 <a href="#" class="brand-logo">Lerato Tsotetsi.</a>
                 
                 <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
-                    <i data-lucide="menu" width="24"></i>
+                    <i data-lucide="align-right" width="24"></i>
                 </button>
                 
                 <nav class="nav-links" id="navLinks">
@@ -459,7 +487,7 @@
                     </div>
 
                     <div class="hero-card image-card">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=688&auto=format&fit=crop" alt="Lerato Tsotetsi Portrait">
+                        <img src="Lerato.png" alt="Lerato Tsotetsi Portrait">
                     </div>
 
                     <div class="hero-card stat-card">
@@ -478,7 +506,7 @@
         <section id="about" class="section-padding container">
             <div class="journey-wrapper">
                 <div class="journey-content">
-                    <span class="badge">My Journey</span>
+                    <span class="badge" style="width: fit-content;">My Journey</span>
                     <h2 style="font-size: var(--fs-h2); font-weight: 600; margin-bottom: 2rem; line-height: 1.2;">
                         Growing through <em class="text-serif-italic">service & dedication.</em>
                     </h2>
@@ -625,33 +653,6 @@
 </body>
 </html>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <script>
         // Initialize Icons
         lucide.createIcons();
@@ -660,32 +661,41 @@
         const mobileMenuToggle = document.getElementById('mobileMenuToggle');
         const navLinks = document.getElementById('navLinks');
         
+        // Helper function to update the icon
+        function updateMenuIcon(isOpen) {
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.setAttribute('data-lucide', isOpen ? 'x' : 'align-right');
+            lucide.createIcons();
+        }
+
         mobileMenuToggle.addEventListener('click', () => {
             const isActive = navLinks.classList.toggle('active');
             
-            // Change icon based on menu state
-            const icon = mobileMenuToggle.querySelector('i');
-            if (isActive) {
-                icon.setAttribute('data-lucide', 'x');
-                // FIX: Disable body scrolling when menu is open
-                document.body.style.overflow = 'hidden';
-            } else {
-                icon.setAttribute('data-lucide', 'menu');
-                // FIX: Re-enable body scrolling when menu is closed
-                document.body.style.overflow = 'auto';
-            }
-            lucide.createIcons();
+            updateMenuIcon(isActive);
+
+            // Toggle body scroll-lock for a true full-screen mobile menu experience
+            document.body.style.overflow = isActive ? 'hidden' : 'auto';
         });
         
         // Close mobile menu when clicking on a link
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
-                const icon = mobileMenuToggle.querySelector('i');
-                icon.setAttribute('data-lucide', 'menu');
-                // FIX: Re-enable body scrolling when link is clicked
+                
+                updateMenuIcon(false); // Set to closed icon
+                
+                // Re-enable body scrolling when link is clicked
                 document.body.style.overflow = 'auto'; 
-                lucide.createIcons();
             });
         });
     </script>
+
+
+
+
+
+
+
+
+
+
